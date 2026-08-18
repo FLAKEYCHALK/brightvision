@@ -1,0 +1,682 @@
+:root {
+  --background: #ECD9C4;
+  --text: #000000;
+
+  --page-padding: 21px;
+
+  --footer-width: 345px;
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+html {
+  background: var(--background);
+}
+
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  min-height: 100%;
+}
+
+
+body {
+  background: var(--background);
+
+  color: var(--text);
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-weight: 500;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+a {
+  color: inherit;
+
+  text-decoration: none;
+}
+
+
+button {
+  font: inherit;
+}
+
+
+/* =========================================
+   SITE
+========================================= */
+
+.site {
+  position: relative;
+
+  width: 100vw;
+  height: 100svh;
+
+  overflow: hidden;
+
+  padding: var(--page-padding);
+
+  background: var(--background);
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+  position: absolute;
+
+  top: var(--page-padding);
+  left: var(--page-padding);
+
+  z-index: 20;
+}
+
+
+.brand {
+  display: block;
+
+  font-size: 13px;
+
+  line-height: 1;
+
+  letter-spacing: -0.02em;
+
+  transition:
+    opacity 200ms ease;
+}
+
+
+.brand:hover {
+  opacity: 0.5;
+}
+
+
+/* =========================================
+   CENTER LOGO
+========================================= */
+
+.center-logo {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  z-index: 5;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+
+.center-logo img {
+  display: block;
+
+  width: clamp(260px,
+      26vw,
+      500px);
+
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+  position: absolute;
+
+  left: var(--page-padding);
+  right: var(--page-padding);
+  bottom: var(--page-padding);
+
+  z-index: 20;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+}
+
+
+/* =========================================
+   FOOTER LEFT
+========================================= */
+
+.footer-left {
+  width: var(--footer-width);
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+
+/* =========================================
+   TAGLINE
+========================================= */
+
+.footer-tagline {
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+
+  font-size: 13px;
+
+  line-height: 1;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.footer-divider {
+  width: 100%;
+
+  height: 1px;
+
+  background:
+    rgba(0,
+      0,
+      0,
+      0.45);
+}
+
+
+/* =========================================
+   MENU TRIGGER
+========================================= */
+
+.footer-menu {
+  width: 100%;
+}
+
+
+.menu-trigger {
+  width: 100%;
+
+  height: 48px;
+
+  padding: 0;
+
+  border: 0;
+
+  outline: none;
+
+  background: transparent;
+
+  color: var(--text);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  cursor: pointer;
+
+  text-align: left;
+}
+
+
+.menu-trigger:hover {
+  opacity: 0.55;
+}
+
+
+.menu-trigger>span:first-child {
+  font-size: 13px;
+
+  line-height: 1;
+}
+
+
+/* =========================================
+   HAMBURGER
+========================================= */
+
+.hamburger {
+  position: relative;
+
+  width: 17px;
+  height: 12px;
+
+  display: block;
+}
+
+
+.hamburger span {
+  position: absolute;
+
+  left: 0;
+
+  width: 17px;
+  height: 1px;
+
+  background: #000000;
+
+  transition:
+    transform 250ms ease,
+    top 250ms ease;
+}
+
+
+.hamburger span:first-child {
+  top: 2px;
+}
+
+
+.hamburger span:last-child {
+  top: 9px;
+}
+
+
+/* OPEN → X */
+
+.menu-trigger.is-open .hamburger span:first-child {
+  top: 5px;
+
+  transform:
+    rotate(45deg);
+}
+
+
+.menu-trigger.is-open .hamburger span:last-child {
+  top: 5px;
+
+  transform:
+    rotate(-45deg);
+}
+
+
+/* =========================================
+   COLLAPSIBLE NAVIGATION
+========================================= */
+
+.footer-navigation {
+  display: grid;
+
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+
+  transition:
+    grid-template-rows 300ms ease,
+    opacity 200ms ease;
+}
+
+
+.footer-navigation-inner {
+  overflow: hidden;
+
+  min-height: 0;
+}
+
+
+.footer-navigation.is-open {
+  grid-template-rows: 1fr;
+
+  opacity: 1;
+}
+
+
+/*
+ * About, Work, and Contact links.
+ */
+
+.footer-navigation a {
+  display: flex;
+
+  height: 40px;
+
+  padding: 0;
+
+  align-items: center;
+
+  border-top:
+    1px solid rgba(0,
+      0,
+      0,
+      0.25);
+
+  font-size: 13px;
+
+  line-height: 1;
+
+  transition:
+    opacity 180ms ease,
+    padding-left 180ms ease;
+}
+
+
+.footer-navigation a:hover {
+  opacity: 0.55;
+
+  padding-left: 5px;
+}
+
+
+/* =========================================
+   LOCAL TIME
+========================================= */
+
+.local-time {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  padding-top: 10px;
+
+  font-size: 11px;
+
+  line-height: 1.2;
+
+  opacity: 0.65;
+}
+
+
+#local-time {
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+/* =========================================
+   FOOTER RIGHT
+========================================= */
+
+.footer-right {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  gap: 2px;
+
+  font-size: 13px;
+
+  line-height: 1.25;
+
+  text-align: right;
+}
+
+
+.footer-right a {
+  transition:
+    opacity 180ms ease;
+}
+
+
+.footer-right a:hover {
+  opacity: 0.5;
+}
+
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
+.page-content {
+  position: absolute;
+
+  left: 25%;
+
+  top: 55px;
+  bottom: 130px;
+
+  width: 50%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  overflow-y: auto;
+
+  transition:
+    bottom 300ms ease;
+}
+
+
+/*
+ * When the footer menu is open,
+ * push content up to avoid overlap.
+ */
+
+.site:has(.footer-navigation.is-open) .page-content {
+  bottom: 260px;
+}
+
+
+/* =========================================
+   PAGE HEADINGS
+========================================= */
+
+.page-content h1 {
+  margin: 0 0 32px;
+
+  font-size:
+    clamp(70px,
+      10vw,
+      150px);
+
+  font-weight: 500;
+
+  line-height: 0.88;
+
+  letter-spacing:
+    -0.065em;
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.input-content {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+}
+
+
+.input-content p {
+  margin: 0;
+
+  font-size: 15px;
+
+  line-height: 1.35;
+}
+
+
+.email-link {
+  margin-top: 30px;
+
+  font-size: 14px;
+
+  border-bottom:
+    1px solid #000000;
+
+  padding-bottom: 3px;
+}
+
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact-details {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 26px;
+}
+
+
+.contact-item {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+
+/*
+ * Body-text spans get extra spacing
+ * between paragraphs.
+ */
+
+.contact-item span+span {
+  margin-top: 8px;
+}
+
+
+.detail-label {
+  font-size: 10px;
+
+  line-height: 1;
+
+  opacity: 0.5;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .page-content {
+    left: 20%;
+
+    width: 60%;
+  }
+
+
+  .site:has(.footer-navigation.is-open) .page-content {
+    bottom: 270px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  :root {
+    --page-padding: 18px;
+
+    --footer-width:
+      min(100%,
+        330px);
+  }
+
+
+  .brand {
+    font-size: 12px;
+  }
+
+
+  .center-logo img {
+    width: 65vw;
+
+    max-width: 360px;
+  }
+
+
+  .site-footer {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 20px;
+  }
+
+
+  .footer-left {
+    width: 100%;
+  }
+
+
+  .footer-right {
+    align-items: flex-start;
+
+    text-align: left;
+
+    font-size: 12px;
+  }
+
+
+  .page-content {
+    left: var(--page-padding);
+
+    top: 50px;
+    bottom: 180px;
+
+    width:
+      calc(100% - (var(--page-padding) * 2));
+  }
+
+
+  .site:has(.footer-navigation.is-open) .page-content {
+    bottom: 310px;
+  }
+
+
+  .page-content h1 {
+    font-size:
+      clamp(64px,
+        18vw,
+        110px);
+  }
+
+}
